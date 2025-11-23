@@ -25,6 +25,26 @@ const fetchCoins = async () => {
   }
 };
 
+let refreshIntervalId = null;
+
+const startAutoRefresh = (ms = 30000) => {
+  if (refreshIntervalId) clearInterval(refreshIntervalId);
+  refreshIntervalId = setInterval(fetchCoins, ms);
+};
+
+const stopAutoRefresh = () => {
+  if (refreshIntervalId) {
+    clearInterval(refreshIntervalId);
+    refreshIntervalId = null;
+  }
+};
+
+// Replace the old single fetch on load with this block
+document.addEventListener("DOMContentLoaded", () => {
+  fetchCoins();
+  startAutoRefresh(30000);
+});
+
 // Render coin cards
 const renderCoins = (coins) => {
   coinListEl.innerHTML = "";
